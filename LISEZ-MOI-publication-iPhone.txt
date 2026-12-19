@@ -1,0 +1,75 @@
+COMPAREX — PUBLICATION DEPUIS UN IPHONE AVEC GITHUB + CLOUDFLARE PAGES
+
+FICHIERS À METTRE DANS LE DÉPÔT GITHUB
+index.html
+comparateur.html
+_routes.json
+wrangler.toml
+robots.txt
+sitemap.xml
+functions/api/compare.js
+
+IMPORTANT : le fichier index.html doit rester à la racine du dépôt. Le fichier compare.js doit impérativement être dans functions/api/compare.js.
+
+1) CRÉER LE DÉPÔT GITHUB
+- Ouvre https://github.com/ dans Safari et connecte-toi (ou crée un compte).
+- Appuie sur + puis New repository.
+- Repository name : comparex
+- Choisis Public ou Private, puis Create repository.
+
+2) ENVOYER LES FICHIERS DEPUIS L’IPHONE
+- Télécharge les fichiers COMPAREX et enregistre-les dans l’app Fichiers.
+- Dans le dépôt GitHub, Add file > Upload files.
+- Sélectionne les fichiers de la racine : index.html, comparateur.html, _routes.json, wrangler.toml, robots.txt et sitemap.xml.
+- Valide avec Commit changes.
+- Pour la fonction API, ouvre Add file > Create new file.
+- Dans le champ du nom, saisis exactement : functions/api/compare.js
+- Ouvre le fichier compare.js téléchargé dans l’app Fichiers, copie tout son contenu et colle-le dans l’éditeur GitHub.
+- Appuie sur Commit changes.
+- Vérifie que le dépôt affiche bien functions/api/compare.js et index.html à la racine.
+
+3) CONNECTER GITHUB À CLOUDFLARE
+- Ouvre https://dash.cloudflare.com/ et crée/connecte ton compte gratuit.
+- Va dans Workers & Pages > Create application > Pages > Import an existing Git repository.
+- Autorise Cloudflare à accéder à GitHub.
+- Sélectionne le dépôt comparex puis Begin setup.
+
+4) RÉGLAGES DE PUBLICATION
+- Project name : comparex
+- Production branch : main
+- Framework preset : None
+- Build command : exit 0
+- Build output directory : .
+- Root directory : / (laisser par défaut)
+- Clique sur Save and Deploy.
+
+5) OUVRIR LE SITE
+- Attends que le déploiement affiche Success.
+- Ouvre l’adresse affichée par Cloudflare, normalement https://comparex.pages.dev/.
+- Vérifie l’accueil, puis /comparateur.html.
+- Pour tester le comparateur, colle deux liens de produits publics provenant de boutiques prises en charge.
+
+6) GOOGLE (APRÈS PUBLICATION)
+- Ouvre https://search.google.com/search-console/.
+- Ajoute ton site avec son adresse publique exacte et valide la propriété.
+- Dans Sitemaps, envoie sitemap.xml.
+- Dans Inspection de l’URL, demande l’indexation de la page d’accueil et de /comparateur.html.
+- L’indexation peut prendre plusieurs jours ou semaines. Cela ne garantit pas une position précise sur « comparateur ».
+
+MISES À JOUR
+À chaque modification d’un fichier sur GitHub suivie de Commit changes, Cloudflare relance automatiquement le déploiement.
+
+DÉPANNAGE
+- Page 404 : vérifie que index.html est bien à la racine (et non dans un sous-dossier).
+- Comparateur indisponible : vérifie que le fichier est exactement dans functions/api/compare.js.
+- Échec de déploiement : vérifie Framework preset None, commande exit 0, dossier de sortie . et branche main.
+- Produit non lu : le marchand peut bloquer les robots ou ne pas publier ses données produit. Le comparateur n’invente pas les informations absentes.
+
+BOUTIQUES PRISES EN CHARGE DANS CETTE VERSION
+Amazon.fr, Fnac, Darty, Boulanger, Cdiscount, LDLC, Materiel.net, Apple, Samsung, Sony.fr, Rakuten, Back Market et Top Achat. La lecture dépend toutefois des protections et des données publiées par chaque boutique.
+
+RÉFÉRENCEMENT : ADRESSE DU SITE
+Les balises SEO de cette version utilisent https://comparex.pages.dev. Si Cloudflare attribue une autre adresse, remplace cette adresse dans index.html, comparateur.html, robots.txt et sitemap.xml, puis valide les changements sur GitHub pour redéployer.
+
+LIMITES
+Cloudflare Pages propose une offre gratuite avec quotas et limites susceptibles d’évoluer. Le site peut rester publié sans que ton iPhone soit allumé, mais aucune disponibilité 100 % n’est garantie. Les prix et caractéristiques doivent être vérifiés sur les sites marchands avant achat.
